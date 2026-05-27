@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Lecture | Real-time Translation</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --soft: #f8fafc;
+      --text: #111827;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --term: #0f766e;
+      --term-soft: #f0fdfa;
+      --shadow: 0 22px 70px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      min-height: 100vh;
+      padding: 40px;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.9), rgba(255, 255, 255, 0) 360px), #ffffff;
+    }
+
+    .shell { width: min(1160px, 100%); margin: 0 auto; }
+
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 0 34px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #0f172a;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.95;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: #475569;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.14);
+    }
+
+    .status-pill.connected .dot {
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.14);
+    }
+
+    .status-pill.disconnected .dot,
+    .status-pill.error .dot {
+      background: var(--danger);
+      box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .connection { padding: 28px; }
+
+    .panel-title {
+      margin: 0;
+      color: #0f172a;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 820;
+    }
+
+    .panel-copy {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .url-row { display: flex; gap: 10px; }
+
+    input {
+      width: 100%; min-width: 0;
+      height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: var(--soft);
+      color: #1f2937;
+      padding: 0 14px;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      height: 44px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 18px;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--accent);
+      font-size: 14px;
+      font-weight: 850;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(37, 99, 235, 0.18);
+    }
+
+    button.secondary {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .terms-panel {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .term-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .term-item {
+      border: 1px solid #ccfbf1;
+      border-radius: 16px;
+      background: var(--term-soft);
+      padding: 14px;
+      color: #134e4a;
+      font-size: 14px;
+      line-height: 1.55;
+      animation: rise 220ms ease both;
+    }
+
+    .term-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .term-source { color: #0f172a; font-size: 16px; font-weight: 850; }
+
+    .term-translation { color: var(--term); font-size: 13px; font-weight: 850; text-align: right; }
+
+    .term-explanation { margin: 0; color: #475569; }
+
+    .term-empty {
+      border: 1px dashed #99f6e4;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 18px;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .feed {
+      display: flex;
+      min-height: 560px;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .counter {
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .subtitles {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    .empty {
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.8;
+      padding: 30px;
+    }
+
+    .subtitle {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 18px 20px;
+      animation: rise 220ms ease both;
+    }
+
+    .subtitle:first-child {
+      border-color: #bfdbfe;
+      background: var(--accent-soft);
+    }
+
+    .subtitle.live {
+      border-color: var(--success);
+      border-width: 2px;
+      background: #f0fdf4;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.12);
+    }
+
+    .subtitle.live p {
+      color: #065f46;
+      font-style: italic;
+    }
+
+    .time {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .subtitle p {
+      margin: 0;
+      color: #1f2937;
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 720;
+    }
+
+    .log {
+      min-height: 42px;
+      padding: 13px 28px;
+      border-top: 1px solid var(--line);
+      color: #64748b;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Keyword popup cards ── */
+    .kw-toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 380px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .kw-toast {
+      pointer-events: auto;
+      border: 1px solid #f59e0b;
+      border-radius: 18px;
+      background: #fffbeb;
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.08);
+      padding: 18px 20px;
+      animation: kwSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      cursor: default;
+    }
+
+    .kw-toast.removing {
+      animation: kwSlideOut 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .kw-toast-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .kw-toast-term {
+      font-size: 20px;
+      font-weight: 850;
+      color: #92400e;
+    }
+
+    .kw-toast-translation {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b45309;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .kw-toast-explanation {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #78350f;
+    }
+
+    .kw-toast-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 28px; height: 28px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #d97706;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 160ms ease, background 160ms ease;
+    }
+
+    .kw-toast:hover .kw-toast-close {
+      opacity: 1;
+    }
+
+    .kw-toast-close:hover {
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    @keyframes kwSlideIn {
+      from { opacity: 0; transform: translateX(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes kwSlideOut {
+      from { opacity: 1; transform: translateX(0) scale(1); }
+      to   { opacity: 0; transform: translateX(60px) scale(0.9); }
+    }
+
+    @media (max-width: 860px) {
+      .page { padding: 24px; }
+      .hero { flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .feed { min-height: 520px; }
+    }
+
+    @media (max-width: 560px) {
+      .page { padding: 18px; }
+      .connection, .feed-header { padding: 22px; }
+      .subtitles { padding: 16px; }
+      .url-row, .actions { flex-direction: column; }
+      button { width: 100%; }
+      .subtitle p { font-size: 18px; }
+      .kw-toast-container { top: 12px; right: 12px; left: 12px; max-width: none; }
+      .kw-toast-term { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="kwToasts" class="kw-toast-container" aria-live="polite" aria-label="Keyword notifications"></div>
+
+  <main class="page">
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <h1>Guest Lecture</h1>
+          <p class="intro">Real-time English subtitles for Chinese guest lectures, with highlighted cultural terms that may need extra context for international students.</p>
+        </div>
+        <div id="statusPill" class="status-pill disconnected" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText">Disconnected</span>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="Guest Lecture translation console">
+        <aside class="panel connection">
+          <h2 class="panel-title">WebSocket Connection</h2>
+          <p class="panel-copy">Connect to the local relay. The page listens for English subtitles and cultural keyword explanations.</p>
+
+          <label for="wsUrl">Relay URL</label>
+          <div class="url-row">
+            <input id="wsUrl" value="ws://localhost:5005" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="actions">
+            <button id="connectBtn" type="button">Connect</button>
+            <button id="clearBtn" class="secondary" type="button">Clear</button>
+          </div>
+
+          <div class="terms-panel">
+            <h2 class="panel-title">Key Terms</h2>
+            <p class="panel-copy">Cultural words that need more than literal translation will appear here.</p>
+            <ul id="terms" class="term-list">
+              <li class="term-empty">Waiting for key term explanations.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="panel feed">
+          <div class="feed-header">
+            <div>
+              <h2 class="panel-title">Live Translation</h2>
+              <p class="panel-copy">Chinese appears live as you speak. English follows after each complete sentence.</p>
+            </div>
+            <div id="counter" class="counter">0 lines</div>
+          </div>
+
+          <div id="subtitles" class="subtitles" aria-live="polite">
+            <div class="empty">
+              Waiting for live English subtitles.<br>
+              Speak into the audio client after the relay is connected.
+            </div>
+          </div>
+
+          <div id="log" class="log">Ready. Click Connect to link to the local relay.</div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const wsUrl = document.getElementById("wsUrl");
+    const connectBtn = document.getElementById("connectBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const subtitles = document.getElementById("subtitles");
+    const terms = document.getElementById("terms");
+    const statusPill = document.getElementById("statusPill");
+    const statusText = document.getElementById("statusText");
+    const log = document.getElementById("log");
+    const counter = document.getElementById("counter");
+
+    let socket = null;
+    let lineCount = 0;
+    let activeStreaming = null;
+
+    function now() {
+      return new Date().toLocaleTimeString("en-GB", { hour12: false });
+    }
+
+    function setStatus(state, message) {
+      statusPill.className = "status-pill " + state;
+      statusText.textContent = message;
+      log.textContent = now() + " · " + message;
+    }
+
+    function showKeywordCard(termObj) {
+      var termName = termObj.term || termObj.source || termObj.zh || "Key term";
+      var translation = termObj.translation || termObj.literal || termObj.en || "";
+      var explanation = termObj.explanation || termObj.context || termObj.note || "";
+
+      // 去重：同一 term 不重复弹
+      var existingCards = document.querySelectorAll(".kw-toast");
+      for (var i = 0; i < existingCards.length; i++) {
+        if (existingCards[i].getAttribute("data-term") === termName) return;
+      }
+
+      var container = document.getElementById("kwToasts");
+
+      var card = document.createElement("div");
+      card.className = "kw-toast";
+      card.setAttribute("data-term", termName);
+      card.innerHTML =
+        '<div class="kw-toast-header">' +
+          '<span class="kw-toast-term"></span>' +
+          '<span class="kw-toast-translation"></span>' +
+        '</div>' +
+        '<p class="kw-toast-explanation"></p>' +
+        '<button class="kw-toast-close" aria-label="Dismiss">&times;</button>';
+
+      card.querySelector(".kw-toast-term").textContent = termName;
+      card.querySelector(".kw-toast-translation").textContent = translation;
+      card.querySelector(".kw-toast-explanation").textContent = explanation;
+
+      var closeBtn = card.querySelector(".kw-toast-close");
+
+      var timer = setTimeout(removeCard, 8000);
+
+      function removeCard() {
+        clearTimeout(timer);
+        card.classList.add("removing");
+        setTimeout(function() {
+          if (card.parentNode) card.parentNode.removeChild(card);
+        }, 200);
+      }
+
+      closeBtn.addEventListener("click", removeCard);
+      card.addEventListener("mouseenter", function() { clearTimeout(timer); });
+      card.addEventListener("mouseleave", function() { timer = setTimeout(removeCard, 4000); });
+
+      container.appendChild(card);
+
+      // 最多保留 3 张
+      var cards = container.querySelectorAll(".kw-toast");
+      for (var j = 3; j < cards.length; j++) {
+        cards[j].classList.add("removing");
+        setTimeout((function(c) { return function() {
+          if (c.parentNode) c.parentNode.removeChild(c);
+        }; })(cards[j]), 200);
+      }
+    }
+
+    function addTerms(newTerms) {
+      if (!newTerms.length) return;
+      var empty = terms.querySelector(".term-empty");
+      if (empty) empty.remove();
+      newTerms.forEach(function(term) {
+        var termName = term.term || term.source || term.zh || "Key term";
+        var existing = terms.querySelectorAll(".term-source");
+        for (var i = 0; i < existing.length; i++) {
+          if (existing[i].textContent === termName) return;
+        }
+        var item = document.createElement("li");
+        item.className = "term-item";
+        item.innerHTML =
+          '<div class="term-head">' +
+            '<span class="term-source"></span>' +
+            '<span class="term-translation"></span>' +
+          '</div>' +
+          '<p class="term-explanation"></p>';
+        item.querySelector(".term-source").textContent = termName;
+        item.querySelector(".term-translation").textContent = term.translation || term.literal || term.en || "";
+        item.querySelector(".term-explanation").textContent = term.explanation || term.context || term.note || "";
+        terms.prepend(item);
+      });
+      while (terms.children.length > 8) {
+        terms.removeChild(terms.lastElementChild);
+      }
+    }
+
+    function showLive(text) {
+      var empty = subtitles.querySelector(".empty");
+      if (empty) empty.remove();
+      var live = subtitles.querySelector("article.live");
+      if (live) {
+        live.querySelector("p").textContent = text;
+        return;
+      }
+      var item = document.createElement("article");
+      item.className = "subtitle live";
+      item.innerHTML = '<span class="time"></span><p></p>';
+      item.querySelector(".time").textContent = now() + " ●";
+      item.querySelector("p").textContent = text;
+      subtitles.prepend(item);
+      activeStreaming = item;
+    }
+
+    function addSubtitle(text, chineseText) {
+      if (!text || !text.trim()) return;
+
+      var empty = subtitles.querySelector(".empty");
+      if (empty) empty.remove();
+
+      var chKey = chineseText || "";
+
+      // 中文占位 -> 移除 live 条目，新建 Translating...
+      if (text === "...") {
+        var liveEl = subtitles.querySelector("article.live");
+        if (liveEl) liveEl.remove();
+        var articles = subtitles.querySelectorAll("article");
+        for (var i = 0; i < articles.length; i++) {
+          if (articles[i].getAttribute("data-chinese") === chKey) return;
+        }
+        var item = document.createElement("article");
+        item.className = "subtitle";
+        item.setAttribute("data-chinese", chKey);
+        item.innerHTML = '<span class="time"></span><p></p>';
+        item.querySelector(".time").textContent = now() + " | " + chKey;
+        item.querySelector("p").textContent = "Translating...";
+        subtitles.prepend(item);
+        activeStreaming = item;
+        return;
+      }
+
+      // 快速路径：streaming 元素直接更新
+      if (activeStreaming && activeStreaming.getAttribute("data-chinese") === chKey) {
+        var p = activeStreaming.querySelector("p");
+        if (p && p.textContent === "Translating...") {
+          lineCount += 1;
+          counter.textContent = lineCount + " " + (lineCount === 1 ? "line" : "lines");
+        }
+        activeStreaming.querySelector(".time").textContent = now() + " | " + chKey;
+        p.textContent = text.trim();
+        return;
+      }
+
+      // 慢速路径：遍历匹配
+      var articles = subtitles.querySelectorAll("article");
+      for (var i = 0; i < articles.length; i++) {
+        if (articles[i].getAttribute("data-chinese") === chKey) {
+          activeStreaming = articles[i];
+          var p = articles[i].querySelector("p");
+          if (p && p.textContent === "Translating...") {
+            lineCount += 1;
+            counter.textContent = lineCount + " " + (lineCount === 1 ? "line" : "lines");
+          }
+          articles[i].querySelector(".time").textContent = now() + " | " + chKey;
+          p.textContent = text.trim();
+          return;
+        }
+      }
+
+      // 兜底：新建
+      var item = document.createElement("article");
+      item.className = "subtitle";
+      item.setAttribute("data-chinese", chKey);
+      item.innerHTML = '<span class="time"></span><p></p>';
+      item.querySelector(".time").textContent = now() + " | " + chKey;
+      item.querySelector("p").textContent = text.trim();
+      subtitles.prepend(item);
+      lineCount += 1;
+      counter.textContent = lineCount + " " + (lineCount === 1 ? "line" : "lines");
+      activeStreaming = item;
+    }
+
+    function connect() {
+      var url = wsUrl.value.trim();
+      if (!url) { setStatus("error", "Missing WebSocket URL"); return; }
+      if (socket) { socket.close(); }
+      setStatus("connecting", "Connecting...");
+      connectBtn.textContent = "Reconnect";
+      try { socket = new WebSocket(url); } catch (error) {
+        setStatus("error", "Invalid WebSocket URL"); return;
+      }
+      socket.addEventListener("open", function() { setStatus("connected", "Connected"); });
+      socket.addEventListener("message", function(event) {
+        try {
+          var data = JSON.parse(event.data);
+          console.log("[WS-IN]", data);
+          if (data.partial || (data.chinese && !data.translation)) {
+            showLive(data.chinese || "");
+          }
+          if (data.translation) {
+            addSubtitle(data.translation, data.chinese || "");
+          }
+          if (data.keywords && data.keywords.length) {
+            addTerms(data.keywords);
+          }
+        } catch (e) {
+          console.log("[WS-RAW]", event.data);
+          addSubtitle(event.data, "");
+        }
+      });
+      socket.addEventListener("close", function() { setStatus("disconnected", "Disconnected"); });
+      socket.addEventListener("error", function() { setStatus("error", "Connection error"); });
+    }
+
+    function clearSubtitles() {
+      activeStreaming = null;
+      lineCount = 0;
+      counter.textContent = "0 lines";
+      subtitles.innerHTML =
+        '<div class="empty">Waiting for live English subtitles.<br>Speak into the audio client after the relay is connected.</div>';
+      terms.innerHTML = '<li class="term-empty">Waiting for key term explanations.</li>';
+      log.textContent = now() + " · Subtitle list cleared";
+    }
+
+    connectBtn.addEventListener("click", connect);
+    clearBtn.addEventListener("click", clearSubtitles);
+
+    window.addEventListener("load", function() { setTimeout(connect, 500); });
+  </script>
+</body>
+</html>

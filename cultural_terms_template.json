@@ -1,0 +1,30 @@
+{
+    "_说明": {
+        "格式": "每个词条格式为: \"中文词\" : { \"translation\": \"英文翻译\", \"explanation\": \"文化背景解释(英文)\" }",
+        "填写方法": "直接把您需要的词条按下面格式新增或替换即可，删除 _说明 和 示例词条",
+        "翻译标签": "如某词不适合翻译，translation 填 [OMIT] 或 [DEROGATORY — OMIT]",
+        "示例": "见下方 内卷/画龙点睛/面子 词条"
+    },
+
+    "内卷": {
+        "translation": "involution",
+        "explanation": "intense internal competition where everyone works harder but nobody benefits; rat race"
+    },
+    "画龙点睛": {
+        "translation": "finishing touch",
+        "explanation": "to add the crucial finishing touch that brings everything to life"
+    },
+    "面子": {
+        "translation": "face",
+        "explanation": "social prestige, reputation, and the respect one commands from others"
+    },
+
+    "在此处新增您的词条1": {
+        "translation": "",
+        "explanation": ""
+    },
+    "在此处新增您的词条2": {
+        "translation": "",
+        "explanation": ""
+    }
+}

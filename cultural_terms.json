@@ -1,0 +1,166 @@
+{
+    "内卷": {
+        "translation": "involution",
+        "explanation": "intense internal competition where everyone works harder but nobody benefits; rat race"
+    },
+    "画蛇添足": {
+        "translation": "gilding the lily",
+        "explanation": "to make a superfluous addition that ruins the effect"
+    },
+    "画龙点睛": {
+        "translation": "finishing touch",
+        "explanation": "to add the crucial finishing touch that brings everything to life"
+    },
+    "对牛弹琴": {
+        "translation": "casting pearls before swine",
+        "explanation": "explaining something to someone who cannot appreciate or understand it"
+    },
+    "塞翁失马": {
+        "translation": "blessing in disguise",
+        "explanation": "a loss that may turn out to be a gain"
+    },
+    "画饼充饥": {
+        "translation": "pie in the sky",
+        "explanation": "to make empty promises that cannot be fulfilled"
+    },
+    "躺平": {
+        "translation": "opting out",
+        "explanation": "a lifestyle choice to reject hustle culture and do the bare minimum"
+    },
+    "卷王": {
+        "translation": "overachiever",
+        "explanation": "the person who competes the most intensely in the rat race"
+    },
+    "打工人": {
+        "translation": "wage earner",
+        "explanation": "a self-deprecating term for workers; working stiffs"
+    },
+    "凡尔赛": {
+        "translation": "humblebrag",
+        "explanation": "to show off wealth or status while pretending to be modest"
+    },
+    "摸鱼": {
+        "translation": "slacking off",
+        "explanation": "doing the bare minimum at work or school; loafing on the job"
+    },
+    "社恐": {
+        "translation": "social anxiety",
+        "explanation": "uncomfortable or fearful in social situations"
+    },
+    "社牛": {
+        "translation": "social butterfly",
+        "explanation": "extremely outgoing and comfortable in any social situation"
+    },
+    "破防": {
+        "translation": "emotionally overwhelmed",
+        "explanation": "when someone breaks down emotionally or their defenses crack"
+    },
+    "内耗": {
+        "translation": "internal friction",
+        "explanation": "mental energy wasted on overthinking, self-doubt, and interpersonal tension"
+    },
+    "摆烂": {
+        "translation": "giving up entirely",
+        "explanation": "deliberately letting things fall apart when effort seems pointless"
+    },
+    "吃瓜": {
+        "translation": "watching the drama",
+        "explanation": "being a passive bystander to gossip or unfolding drama"
+    },
+    "佛系": {
+        "translation": "Buddhist-style",
+        "explanation": "a laid-back, whatever-will-be attitude toward life"
+    },
+    "社死": {
+        "translation": "social death",
+        "explanation": "extreme public embarrassment that makes someone want to disappear"
+    },
+    "割韭菜": {
+        "translation": "fleecing the vulnerable",
+        "explanation": "exploiting ordinary people for profit, especially by those in power"
+    },
+    "智商税": {
+        "translation": "stupidity tax",
+        "explanation": "money wasted on something useless out of ignorance or poor judgment"
+    },
+    "小镇做题家": {
+        "translation": "small-town exam grinder",
+        "explanation": "a student from rural China who excels at exams but struggles with broader skills and opportunities; can carry classist undertones"
+    },
+    "面子": {
+        "translation": "face",
+        "explanation": "social prestige, reputation, and the respect one commands from others"
+    },
+    "关系": {
+        "translation": "guanxi",
+        "explanation": "the network of personal connections and reciprocal obligations that facilitates business and social life in China"
+    },
+    "人情": {
+        "translation": "human obligation",
+        "explanation": "the social debt and favors that bind people in Chinese society"
+    },
+    "中庸": {
+        "translation": "doctrine of the mean",
+        "explanation": "the Confucian ideal of moderation and balance; avoiding extremes"
+    },
+    "江湖": {
+        "translation": "jianghu",
+        "explanation": "the complex, unwritten social world with its own rules, loyalties, and dangers"
+    },
+    "老外": {
+        "translation": "foreigner",
+        "explanation": "casual term for foreigners; generally neutral but context-dependent — use 'international guest' or 'visitor' in formal settings"
+    },
+    "鬼佬": {
+        "translation": "[DEROGATORY — OMIT]",
+        "explanation": "Cantonese derogatory term for white foreigners; highly offensive — DO NOT use in any formal context"
+    },
+    "黑鬼": {
+        "translation": "[RACIAL SLUR — OMIT]",
+        "explanation": "extremely offensive racial slur against Black people; must never be translated literally — if quoted in speech, note as 'a deeply offensive racial term'"
+    },
+    "棒子": {
+        "translation": "[DEROGATORY — OMIT]",
+        "explanation": "derogatory Chinese term for Koreans; inappropriate in any formal or academic setting"
+    },
+    "鬼子": {
+        "translation": "[DEROGATORY — OMIT]",
+        "explanation": "wartime derogatory term for Japanese people; carries painful historical connotations — use 'Japanese'"
+    },
+    "阿三": {
+        "translation": "[DEROGATORY — OMIT]",
+        "explanation": "derogatory term for Indian people; disrespectful — use 'Indian'"
+    },
+    "乡下人": {
+        "translation": "[POTENTIALLY OFFENSIVE] people from the countryside",
+        "explanation": "can be used dismissively to mean 'unsophisticated bumpkin'; context-dependent"
+    },
+    "土包子": {
+        "translation": "hillbilly / country bumpkin",
+        "explanation": "mocking term for someone perceived as unsophisticated or provincial"
+    },
+    "战狼": {
+        "translation": "Wolf Warrior",
+        "explanation": "refers to aggressive Chinese nationalism, named after a film franchise; context-dependent — can be praise or criticism"
+    },
+    "内定": {
+        "translation": "pre-arranged",
+        "explanation": "when an outcome is fixed behind the scenes before any public process takes place"
+    },
+    "关系户": {
+        "translation": "connected person",
+        "explanation": "someone who got their position through personal connections rather than merit"
+    },
+    "走后门": {
+        "translation": "through the back door",
+        "explanation": "using personal connections or bribes to bypass normal procedures"
+    },
+    "卧槽": {
+        "translation": "[OMIT]",
+        "explanation": "常见中文脏话，语气词，表达惊讶或不满"
+    },
+    "他妈的": {
+        "translation": "[OMIT]",
+        "explanation": "常见中文脏话，侮辱性表达"
+    }
+}
